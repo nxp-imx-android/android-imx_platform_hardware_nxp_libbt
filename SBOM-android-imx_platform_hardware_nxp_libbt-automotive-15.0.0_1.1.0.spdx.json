@@ -1,0 +1,52 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "created": "2025-04-15T05:01:45Z",
+    "creators": [
+      "Organization: NXP"
+    ],
+    "licenseListVersion": "3.20"
+  },
+  "name": "android-imx_platform_hardware_nxp_libbt-automotive-15.0.0_1.1.0",
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://nxp.com/spdx/b77cad49-3c82-4cad-ae78-f80b907ccd8a",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-package-b77cad49-3c82-4cad-ae78-f80b907ccd8a",
+      "name": "android-imx_platform_hardware_nxp_libbt",
+      "versionInfo": "automotive-15.0.0_1.1.0",
+      "licenseConcluded": "(Apache-2.0)",
+      "licenseDeclared": "(Apache-2.0)",
+      "downloadLocation": "https://github.com/nxp-imx-android/android-imx_platform_hardware_nxp_libbt",
+      "externalRefs": [],
+      "filesAnalyzed": false,
+      "originator": "Organization: NXP",
+      "supplier": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-package-6d41e78b-f110-412a-8d65-b3e8a2124756",
+      "name": "platform-frameworks-native",
+      "versionInfo": "android-15.0.0_r1",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "NOASSERTION",
+      "homepage": "https://android.googlesource.com/platform/frameworks/native",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false,
+      "supplier": "NOASSERTION"
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-package-b77cad49-3c82-4cad-ae78-f80b907ccd8a"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-b77cad49-3c82-4cad-ae78-f80b907ccd8a",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-6d41e78b-f110-412a-8d65-b3e8a2124756"
+    }
+  ]
+}

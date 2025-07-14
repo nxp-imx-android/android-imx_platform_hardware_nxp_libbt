@@ -1,0 +1,59 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "created": "2025-06-13T05:39:27Z",
+    "creators": [
+      "Organization: NXP"
+    ],
+    "licenseListVersion": "3.20"
+  },
+  "name": "android-imx_platform_hardware_nxp_libbt-automotive-15.0.0_1.3.0",
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://nxp.com/spdx/2492809d-164b-4e6f-be46-b6aba0ff7ee9",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-package-2492809d-164b-4e6f-be46-b6aba0ff7ee9",
+      "name": "android-imx_platform_hardware_nxp_libbt",
+      "versionInfo": "automotive-15.0.0_1.3.0",
+      "licenseConcluded": "(Apache-2.0)",
+      "licenseDeclared": "(Apache-2.0)",
+      "downloadLocation": "https://github.com/nxp-imx-android/android-imx_platform_hardware_nxp_libbt",
+      "originator": "Organization: android-imx_platform_hardware_nxp_libbt",
+      "supplier": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-1ad4dbff-d736-4807-8ba0-ab1f470f610d",
+      "name": "Android-platform-frameworks-base",
+      "versionInfo": "android-15.0.0_r4",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "homepage": "http://github.com/android/platform_system_core/",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: Android-platform-frameworks-base",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:android_package:platform-frameworks-base:android-15.0.0_r4:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        }
+      ],
+      "filesAnalyzed": false
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-package-2492809d-164b-4e6f-be46-b6aba0ff7ee9"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-2492809d-164b-4e6f-be46-b6aba0ff7ee9",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-1ad4dbff-d736-4807-8ba0-ab1f470f610d"
+    }
+  ]
+}

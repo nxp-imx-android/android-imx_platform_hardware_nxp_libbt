@@ -2,20 +2,20 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2025-11-18T05:12:19Z",
+    "created": "2026-01-26T06:35:06Z",
     "creators": [
       "Organization: NXP"
     ],
-    "licenseListVersion": "3.20"
+    "licenseListVersion": "3.26"
   },
-  "name": "android-imx_platform_hardware_nxp_libbt-android-16.0.0_1.2.0",
+  "name": "android-imx_platform_hardware_nxp_libbt-android-16.0.0_1.4.0",
   "dataLicense": "CC0-1.0",
   "documentNamespace": "https://nxp.com/spdx/80ffa6b3-ae4f-4901-8153-14f10a0155be",
   "packages": [
     {
       "SPDXID": "SPDXRef-package-80ffa6b3-ae4f-4901-8153-14f10a0155be",
       "name": "android-imx_platform_hardware_nxp_libbt",
-      "versionInfo": "android-16.0.0_1.2.0",
+      "versionInfo": "android-16.0.0_1.4.0",
       "licenseConcluded": "(Apache-2.0)",
       "licenseDeclared": "(Apache-2.0)",
       "downloadLocation": "https://github.com/nxp-imx-android/android-imx_platform_hardware_nxp_libbt",

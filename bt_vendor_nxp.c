@@ -45,6 +45,7 @@
 #include <sys/select.h>
 #include <sys/socket.h>
 #include <sys/un.h>
+#include <dirent.h>
 #ifdef FW_LOADER_V2
 #include "fw_loader_uart_v2.h"
 #else
@@ -1624,6 +1625,9 @@ static int bt_vnd_op(bt_vendor_opcode_t opcode, void* param) {
       int bluetooth_opened;
       int num = 0;
       uint32_t baudrate = 0;
+      DIR *dir = NULL;
+      struct dirent *entry = NULL;
+      bool found = false;
       if (is_uart_port) {
         VND_LOGD("baudrate_bt %d", baudrate_bt);
         VND_LOGD("baudrate_fw_init %d", baudrate_fw_init);
@@ -1750,15 +1754,22 @@ static int bt_vnd_op(bt_vendor_opcode_t opcode, void* param) {
             */
             int count = (int)((POLL_DRIVER_MAX_TIME_MS * 1000) /
                               POLL_DRIVER_DURATION_US);
-            FILE* fd = NULL;
 
             while (count-- > 0) {
-              fd = fopen("/sys/class/net/wlan0", "r");
-              if (fd != NULL) {
-                VND_LOGD("Error: %s (%d)", strerror(errno), errno);
-                fclose(fd);
-                break;
+              dir = opendir("/sys/class/net");
+              if (dir != NULL) {
+                while ((entry = readdir(dir)) != NULL) {
+                  if (strncmp(entry->d_name, "wlan", 4) == 0 ||
+                      strncmp(entry->d_name, "mlan", 4) == 0) {
+                    VND_LOGD("WiFi interface %s detected", entry->d_name);
+                    found = true;
+                    break;
+                  }
+                }
+                closedir(dir);
               }
+              if(found)
+                break;
               usleep(POLL_DRIVER_DURATION_US);
             }
           }

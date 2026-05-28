@@ -2,20 +2,20 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2026-01-26T06:35:06Z",
+    "created": "2026-05-28T02:48:43Z",
     "creators": [
       "Organization: NXP"
     ],
     "licenseListVersion": "3.26"
   },
-  "name": "android-imx_platform_hardware_nxp_libbt-android-16.0.0_1.4.0",
+  "name": "android-imx_platform_hardware_nxp_libbt-android-16.0.0_2.0.0",
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://nxp.com/spdx/80ffa6b3-ae4f-4901-8153-14f10a0155be",
+  "documentNamespace": "https://nxp.com/spdx/d15937cf-4a4b-4d42-92f9-e5aace2d4267",
   "packages": [
     {
-      "SPDXID": "SPDXRef-package-80ffa6b3-ae4f-4901-8153-14f10a0155be",
+      "SPDXID": "SPDXRef-package-d15937cf-4a4b-4d42-92f9-e5aace2d4267",
       "name": "android-imx_platform_hardware_nxp_libbt",
-      "versionInfo": "android-16.0.0_1.4.0",
+      "versionInfo": "android-16.0.0_2.0.0",
       "licenseConcluded": "(Apache-2.0)",
       "licenseDeclared": "(Apache-2.0)",
       "downloadLocation": "https://github.com/nxp-imx-android/android-imx_platform_hardware_nxp_libbt",
@@ -23,13 +23,55 @@
       "supplier": "NOASSERTION",
       "externalRefs": [],
       "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-d15937cf-4a4b-4d42-92f9-e5aace2d4267---9a23d424-3544-496e-b40f-49562886f217",
+      "name": "Android-platform-frameworks-base",
+      "versionInfo": "android-16.0.0_r4",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "homepage": "http://github.com/android/platform_frameworks_base",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: Android-platform-frameworks-base",
+      "supplier": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-d15937cf-4a4b-4d42-92f9-e5aace2d4267---a1a5dd5a-c2e0-4e7b-aef2-605f890a24c8",
+      "name": "platform-frameworks-native",
+      "versionInfo": "android-16.0.0_r4",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "NOASSERTION",
+      "homepage": "https://android.googlesource.com/platform/frameworks/native",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: android",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "df36877c-3e9b-4e3f-b9ba-1b2363f1ab6b",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        }
+      ],
+      "filesAnalyzed": false
     }
   ],
   "relationships": [
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-package-80ffa6b3-ae4f-4901-8153-14f10a0155be"
+      "relatedSpdxElement": "SPDXRef-package-d15937cf-4a4b-4d42-92f9-e5aace2d4267"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-d15937cf-4a4b-4d42-92f9-e5aace2d4267",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-d15937cf-4a4b-4d42-92f9-e5aace2d4267---9a23d424-3544-496e-b40f-49562886f217"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-d15937cf-4a4b-4d42-92f9-e5aace2d4267",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-d15937cf-4a4b-4d42-92f9-e5aace2d4267---a1a5dd5a-c2e0-4e7b-aef2-605f890a24c8"
     }
   ]
 }

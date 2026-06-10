@@ -1,0 +1,156 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "created": "2025-02-15T02:27:27Z",
+    "creators": [
+      "Organization: NXP"
+    ],
+    "licenseListVersion": "3.20"
+  },
+  "name": "WSW Vendor HAL-HAL_009_019_030",
+  "dataLicense": "CC0-1.0",
+  "hasExtractedLicensingInfos": [
+    {
+      "licenseId": "LicenseRef-3eca8fb9-fca4-4b49-b4bd-189ba8efd691",
+      "extractedText": "NONE",
+      "name": "Basic Proprietary Commercial License"
+    }
+  ],
+  "documentNamespace": "https://nxp.com/spdx/2cac0c99-c09c-45e2-8fd4-02b5c5106e58",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-package-2cac0c99-c09c-45e2-8fd4-02b5c5106e58",
+      "name": "WSW Vendor HAL",
+      "versionInfo": "HAL_009_019_030",
+      "licenseConcluded": "(Apache-2.0)",
+      "licenseDeclared": "(Apache-2.0)",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: NXP",
+      "supplier": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-1cb02b2c-de6e-42c8-928a-d761ad3d5e5a",
+      "name": "Android - platform - hardware - broadcom - libbt",
+      "versionInfo": "android-p-preview-1",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "homepage": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: android",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "5b2fc33d-7213-4ac2-a97e-b0a6533883b3",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-c523c125-ce0e-4d34-aa52-cb722dbed858",
+      "name": "Android - platform - hardware - broadcom - wlan",
+      "versionInfo": "android-9.0.0_r1",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "LicenseRef-3eca8fb9-fca4-4b49-b4bd-189ba8efd691",
+      "homepage": "NOASSERTION",
+      "downloadLocation": "https://android.googlesource.com/platform/hardware/broadcom/wlan/+/android-9.0.0_r1",
+      "originator": "Organization: android",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "08ef488c-65de-45d7-90c9-b64855e72653",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-267c7872-0af4-44c9-8d2d-8416a6d5ad40",
+      "name": "Android - platform - hardware - libhardware_legacy",
+      "versionInfo": "android-7.0.0_r1",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "homepage": "NOASSERTION",
+      "downloadLocation": "https://android.googlesource.com/platform/hardware/libhardware_legacy/+/android-7.0.0_r1",
+      "originator": "Organization: android",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "ed88aa77-0e01-4600-af63-83bb3c0c7f17",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-f07fa28f-0c4f-4e38-b36e-f8ebaa01440a",
+      "name": "Android - platform - hardware - qcom - wlan",
+      "versionInfo": "android-8.0.0_r1",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "BSD-3-Clause",
+      "homepage": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: android",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "a6c6a2ea-0f8b-4b60-98a7-24b8518cae0a",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-cad73bd9-d9d2-4715-adfb-fa1e1265ad20",
+      "name": "hostapd",
+      "versionInfo": "2.10",
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "homepage": "NOASSERTION",
+      "downloadLocation": "https://w1.fi/hostapd/",
+      "originator": "Person: Jouni Malinen and others",
+      "supplier": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-package-2cac0c99-c09c-45e2-8fd4-02b5c5106e58"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-2cac0c99-c09c-45e2-8fd4-02b5c5106e58",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-267c7872-0af4-44c9-8d2d-8416a6d5ad40"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-2cac0c99-c09c-45e2-8fd4-02b5c5106e58",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-c523c125-ce0e-4d34-aa52-cb722dbed858"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-2cac0c99-c09c-45e2-8fd4-02b5c5106e58",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-f07fa28f-0c4f-4e38-b36e-f8ebaa01440a"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-2cac0c99-c09c-45e2-8fd4-02b5c5106e58",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-cad73bd9-d9d2-4715-adfb-fa1e1265ad20"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-2cac0c99-c09c-45e2-8fd4-02b5c5106e58",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-1cb02b2c-de6e-42c8-928a-d761ad3d5e5a"
+    }
+  ]
+}

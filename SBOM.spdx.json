@@ -2,20 +2,20 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2026-05-28T02:48:43Z",
+    "created": "2026-08-26T06:10:44Z",
     "creators": [
       "Organization: NXP"
     ],
-    "licenseListVersion": "3.26"
+    "licenseListVersion": "3.28"
   },
-  "name": "android-imx_platform_hardware_nxp_libbt-android-16.0.0_2.0.0",
+  "name": "android-imx_platform_hardware_nxp_libbt-android-17.0.0_1.0.0",
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://nxp.com/spdx/d15937cf-4a4b-4d42-92f9-e5aace2d4267",
+  "documentNamespace": "https://nxp.com/spdx/862ec2f4-c187-4c14-94a9-1b6008f08c7b",
   "packages": [
     {
-      "SPDXID": "SPDXRef-package-d15937cf-4a4b-4d42-92f9-e5aace2d4267",
+      "SPDXID": "SPDXRef-package-862ec2f4-c187-4c14-94a9-1b6008f08c7b",
       "name": "android-imx_platform_hardware_nxp_libbt",
-      "versionInfo": "android-16.0.0_2.0.0",
+      "versionInfo": "android-17.0.0_1.0.0",
       "licenseConcluded": "(Apache-2.0)",
       "licenseDeclared": "(Apache-2.0)",
       "downloadLocation": "https://github.com/nxp-imx-android/android-imx_platform_hardware_nxp_libbt",
@@ -25,11 +25,11 @@
       "filesAnalyzed": false
     },
     {
-      "SPDXID": "SPDXRef-package-d15937cf-4a4b-4d42-92f9-e5aace2d4267---9a23d424-3544-496e-b40f-49562886f217",
+      "SPDXID": "SPDXRef-package-862ec2f4-c187-4c14-94a9-1b6008f08c7b---6d2e09dc-6784-4e5c-ad5e-7efa0d7241b6",
       "name": "Android-platform-frameworks-base",
-      "versionInfo": "android-16.0.0_r4",
+      "versionInfo": "android-17.0.0_r1",
       "licenseConcluded": "Apache-2.0",
-      "licenseDeclared": "Apache-2.0",
+      "licenseDeclared": "GPL-3.0-or-later",
       "homepage": "http://github.com/android/platform_frameworks_base",
       "downloadLocation": "NOASSERTION",
       "originator": "Organization: Android-platform-frameworks-base",
@@ -38,22 +38,16 @@
       "filesAnalyzed": false
     },
     {
-      "SPDXID": "SPDXRef-package-d15937cf-4a4b-4d42-92f9-e5aace2d4267---a1a5dd5a-c2e0-4e7b-aef2-605f890a24c8",
+      "SPDXID": "SPDXRef-package-862ec2f4-c187-4c14-94a9-1b6008f08c7b---e46ba73a-4383-4b26-a5f7-bfe970163c53",
       "name": "platform-frameworks-native",
-      "versionInfo": "android-16.0.0_r4",
+      "versionInfo": "android-17.0.0_r1",
       "licenseConcluded": "Apache-2.0",
       "licenseDeclared": "NOASSERTION",
       "homepage": "https://android.googlesource.com/platform/frameworks/native",
       "downloadLocation": "NOASSERTION",
-      "originator": "Organization: android",
+      "originator": "Organization: platform-frameworks-native",
       "supplier": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "OTHER",
-          "referenceLocator": "df36877c-3e9b-4e3f-b9ba-1b2363f1ab6b",
-          "referenceType": "BlackDuck-ComponentOrigin"
-        }
-      ],
+      "externalRefs": [],
       "filesAnalyzed": false
     }
   ],
@@ -61,17 +55,17 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-package-d15937cf-4a4b-4d42-92f9-e5aace2d4267"
+      "relatedSpdxElement": "SPDXRef-package-862ec2f4-c187-4c14-94a9-1b6008f08c7b"
     },
     {
-      "spdxElementId": "SPDXRef-package-d15937cf-4a4b-4d42-92f9-e5aace2d4267",
+      "spdxElementId": "SPDXRef-package-862ec2f4-c187-4c14-94a9-1b6008f08c7b",
       "relationshipType": "CONTAINS",
-      "relatedSpdxElement": "SPDXRef-package-d15937cf-4a4b-4d42-92f9-e5aace2d4267---9a23d424-3544-496e-b40f-49562886f217"
+      "relatedSpdxElement": "SPDXRef-package-862ec2f4-c187-4c14-94a9-1b6008f08c7b---6d2e09dc-6784-4e5c-ad5e-7efa0d7241b6"
     },
     {
-      "spdxElementId": "SPDXRef-package-d15937cf-4a4b-4d42-92f9-e5aace2d4267",
+      "spdxElementId": "SPDXRef-package-862ec2f4-c187-4c14-94a9-1b6008f08c7b",
       "relationshipType": "CONTAINS",
-      "relatedSpdxElement": "SPDXRef-package-d15937cf-4a4b-4d42-92f9-e5aace2d4267---a1a5dd5a-c2e0-4e7b-aef2-605f890a24c8"
+      "relatedSpdxElement": "SPDXRef-package-862ec2f4-c187-4c14-94a9-1b6008f08c7b---e46ba73a-4383-4b26-a5f7-bfe970163c53"
     }
   ]
 }

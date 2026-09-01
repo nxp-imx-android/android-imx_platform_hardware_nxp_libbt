@@ -159,7 +159,7 @@ static char pFileName_image[MAX_PATH_LEN] =
     "/vendor/firmware/uart8997_bt_v4.bin";
 static uint32_t iSecondBaudrate = 0;
 uint8_t enable_poke_controller = 0;
-static bool send_boot_sleep_trigger = false;
+bool send_boot_sleep_trigger = false;
 #endif
 char pFilename_cal_data[MAX_PATH_LEN];
 char pFilename_tx_pwr[MAX_PATH_LEN];
@@ -1264,21 +1264,16 @@ static int config_uart() {
     }
     tcflush(mchar_fd, TCIOFLUSH);
   } else {
-    /* set host uart speed according to baudrate_bt */
     VND_LOGD("Set host baud rate as %d", baudrate_bt);
     tcflush(mchar_fd, TCIOFLUSH);
-
-    /* Close and open the port as setting baudrate to baudrate_bt */
-    close(mchar_fd);
-    mchar_fd = uart_init_open(mchar_port, baudrate_bt, 1);
-    if (mchar_fd < 0) {
+    ti.c_cflag |= CRTSCTS;
+    if (tcsetattr(mchar_fd, TCSANOW, &ti) < 0) {
+      VND_LOGE("Set Flow Control failed: %s (%d)", strerror(errno), errno);
       return -1;
     }
-    usleep(20000);
-    tcflush(mchar_fd, TCIOFLUSH);
+    usleep(UART_SETTLE_DELAY_MS * 1000);
   }
 
-  usleep(20 * 1000);
   return 0;
 }
 static bool bt_vnd_is_rfkill_disabled(void) {
@@ -1676,25 +1671,15 @@ static int bt_vnd_op(bt_vendor_opcode_t opcode, void* param) {
 #else
           baudrate = baudrate_fw_init;
 #endif
-#ifdef UART_DOWNLOAD_FW
-          if ((send_boot_sleep_trigger) &&
-              (get_prop_int32(PROP_BLUETOOTH_BOOT_SLEEP_TRIGGER) == 0)) {
-            VND_LOGD("boot sleep trigger is enabled and its first boot");
-            mchar_fd = uart_init_open(mchar_port, baudrate, 1);
-            /* Allow sometime for SoC to detect as level trigger wakeup */
-            usleep(5 * 1000);
-            /* Disable HW Flow control to toggle CTS line for BT Core Wakeup */
-            ti.c_cflag &= ~CRTSCTS;
-            if (tcsetattr(mchar_fd, TCSANOW, &ti) < 0) {
-              VND_LOGE("Error: %s (%d)", strerror(errno), errno);
-              return -1;
-            }
-            tcflush(mchar_fd, TCIOFLUSH);
-          } else {
-            mchar_fd = uart_init_open(mchar_port, baudrate, 0);
-          }
-#else
+
           mchar_fd = uart_init_open(mchar_port, baudrate, 0);
+#ifdef UART_DOWNLOAD_FW
+          if (send_boot_sleep_trigger) {
+            VND_LOGD("boot sleep trigger is enabled..");
+            /* Toggle Host RTS line to generate controller CTS pulse
+             * waking BT CPU from Boot Sleep Patch before FW download begins. */
+            fw_boot_sleep_wake();
+          }
 #endif
           if ((independent_reset_mode == IR_MODE_INBAND_VSC) &&
               (mchar_fd > 0)) {

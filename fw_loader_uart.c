@@ -102,7 +102,9 @@
 #define ICR 0x000000c7
 #define FCR 0x000000c7  // TODO: why same as ICR
 /* Timeout for getting 0xa5 or 0xab or 0xaa or 0xa7 */
-#define TIMEOUT_VAL_MILLISEC 510
+#define TIMEOUT_VAL_MILLISEC    510
+#define BSP_TOGGLE_DELAY_MS      10
+#define RTS_TOGGLE_THRESHOLD_MS 100
 // Protocol MACROS used for recovery and command handling
 #define FW_DOWNLOAD_INIT_OFFSET 0x00
 #define CHANGE_BAUDRATE_FRAME_LEN 68 // CMD5 header (12) + payload (56)
@@ -385,6 +387,55 @@ static unsigned char crc8(unsigned char* array, unsigned char len) {
 
 /******************************************************************************
  *
+ * Name: fw_boot_sleep_wake
+ *
+ * Description:
+ *   Wakes BT CPU2 from Boot Sleep Patch by toggling the RTS line.
+ *   Only operates in the pre-download phase (HW flow control OFF).
+ *
+ * Conditions For Use:
+ *   mchar_fd must be open.
+ *
+ * Return Value:
+ *   None.
+ *
+ *****************************************************************************/
+void fw_boot_sleep_wake(void) {
+  struct termios tios;
+
+  if (tcgetattr(mchar_fd, &tios) < 0) {
+    VND_LOGE("fw_boot_sleep_wake: tcgetattr failed: %s (%d)", strerror(errno),
+             errno);
+    return;
+  }
+
+  /* Boot Sleep occurs only in the pre-download phase, where HW flow control
+   * is OFF. CRTSCTS being set means the baud-rate change is done and download
+   * has started, so no wake is needed. */
+  if (tios.c_cflag & CRTSCTS) {
+    VND_LOGD("fw_boot_sleep_wake: flow control ON, wake skipped");
+    return;
+  }
+
+  /* Assert RTS (enable CRTSCTS) so the controller sees a CTS edge */
+  tios.c_cflag |= CRTSCTS;
+  if (tcsetattr(mchar_fd, TCSANOW, &tios) < 0) {
+    VND_LOGE("fw_boot_sleep_wake: assert RTS failed: %s (%d)", strerror(errno),
+             errno);
+    return;
+  }
+
+  usleep(BSP_TOGGLE_DELAY_MS * 1000);
+
+  /* De-assert RTS to complete the wake pulse */
+  tios.c_cflag &= ~CRTSCTS;
+  tcsetattr(mchar_fd, TCSANOW, &tios);
+
+  VND_LOGD("fw_boot_sleep_wake: RTS pulse sent to wake BT CPU2");
+}
+
+/******************************************************************************
+ *
  * Name: fw_upload_WaitForHeaderSignature(uint32 uiMs)
  *
  * Description:
@@ -408,10 +459,11 @@ static unsigned char crc8(unsigned char* array, unsigned char len) {
  *
  *****************************************************************************/
 static bool fw_upload_WaitForHeaderSignature(uint32 uiMs) {
-  uint8 ucDone = 0, payload_size;  // signature not Received Yet.
+  uint8 ucDone = 0, payload_size;
   uint64 startTime = 0;
-  uint64 currTime = 0;
+  uint64 elapsed = 0;
   bool bResult = true;
+  bool wake_attempted = false;
   V3_START_IND v3_start_ind;
   ucRcvdHeader = 0xFF;
   startTime = fw_upload_GetTime();
@@ -459,17 +511,25 @@ static bool fw_upload_WaitForHeaderSignature(uint32 uiMs) {
         }
       }
     } else {
+      elapsed = fw_upload_GetTime() - startTime;
       if (uiMs) {
-        currTime = fw_upload_GetTime();
-        if ((currTime - startTime) > uiMs) {
-          VND_LOGE(
-              "fw_upload_WaitForHeaderSignature Timeout, Header Received: "
-              "0x%x, timeout %d, elapsed time %llu",
-              ucRcvdHeader, uiMs, (currTime - startTime));
+        if (elapsed > uiMs) {
+          VND_LOGE("fw_upload_WaitForHeaderSignature Timeout, Header Received: "
+                   "0x%x, timeout %d, elapsed time %llu",
+                   ucRcvdHeader, uiMs, elapsed);
           bResult = false;
           break;
         }
       }
+      /* No signature yet: wake CPU2 from Boot Sleep once past the threshold. */
+      if (send_boot_sleep_trigger && !wake_attempted &&
+          (elapsed > RTS_TOGGLE_THRESHOLD_MS)) {
+        VND_LOGD("No signature in %d ms, checking BSP wake",
+                 RTS_TOGGLE_THRESHOLD_MS);
+        fw_boot_sleep_wake();
+        wake_attempted = true;
+      }
+
       if (enable_poke_controller && send_poke) {
         fw_upload_ComWriteChars(mchar_fd, m_Buffer_Poke, 2);
         VND_LOGD("Poke Sent");

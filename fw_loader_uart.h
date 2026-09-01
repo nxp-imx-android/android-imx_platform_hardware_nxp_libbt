@@ -41,6 +41,7 @@ typedef struct {
 
 extern int mchar_fd;
 extern uint8_t independent_reset_mode;
+extern bool send_boot_sleep_trigger;
 
 /*================================ Global Vars================================*/
 
@@ -51,4 +52,5 @@ bool bt_vnd_mrvl_check_fw_status(void);
 uint32 bt_vnd_mrvl_download_fw(int8* pPortName, uint32 iBaudRate,
                                int8* pFileName, uint32 iSecondBaudRate);
 void fw_loader_get_default_fw_name(char fw_name[], uint32 fw_name_size);
+void fw_boot_sleep_wake(void);
 #endif  // FW_LOADER_H

@@ -43,7 +43,7 @@
 
 /*================================== Macros ==================================*/
 
-#define BT_HAL_VERSION "009.035"
+#define BT_HAL_VERSION "009.036"
 
 #define TIMEOUT_SEC 6
 #define RW_SUCCESSFUL (1)
@@ -113,6 +113,7 @@
 #define HCI_EVT_PYLD_OPCODE_IDX 1
 #define HCI_EVT_PYLD_STATUS_IDX 3
 #define HCI_EVT_PYLD_SUBCODE_IDX 4
+#define UART_SETTLE_DELAY_MS (5U)
 
 #define STREAM_TO_UINT16(u16, p)                                \
   do {                                                          \
